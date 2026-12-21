@@ -1,0 +1,19 @@
+{
+  "name": "grocery-ai-workflow",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/comparator-server.js",
+    "web": "node --env-file-if-exists=.env src/web-server.js",
+    "web:prices": "node --env-file-if-exists=.env src/web-server.js --price-test",
+    "aldi:setup": "node --env-file-if-exists=.env src/aldi-setup.js",
+    "kroger:setup": "node --env-file-if-exists=.env src/kroger-setup.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@github/copilot-sdk": "1.0.34",
+    "@modelcontextprotocol/sdk": "^1.20.2",
+    "playwright": "1.65.1"
+  }
+}

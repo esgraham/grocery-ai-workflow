@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grocery Chat</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><p class="eyebrow">YOUR LOCAL GROCERY WORKFLOW</p><h1>Grocery Chat</h1></div>
+      <button id="reset" type="button">New chat</button>
+    </header>
+    <p class="intro">Compare prices and build your grocery list. Request store changes in the prompt.</p>
+    <aside>Powered by your Copilot account. Prompts and tool results are processed by Copilot.
+      Never enter passwords or API keys. Review tool arguments before allowing a call.</aside>
+    <p id="price-test-notice" role="status" hidden><strong>Price testing only: AnyList is disconnected.</strong> Test items: eggs, milk, butter, bread, peanut butter, and lean ground beef.</p>
+    <section aria-label="Example prompts" class="examples">
+      <button type="button" data-example="Compare Kroger and Aldi prices for eggs, milk, butter, bread, peanut butter, and lean ground beef. Use only this supplied list. Do not access AnyList. Ask for my ZIP and Kroger store if needed. Show package sizes and unit prices, and mark missing prices as unknown.">Compare test groceries</button>
+      <button type="button" data-anylist data-example="Read my Groceries list from AnyList. Do not change anything.">Read my shopping list</button>
+      <button type="button" data-anylist data-example="Review my AnyList recipes and propose useful collections by cuisine and meal type. Do not make changes until I confirm.">Organize recipes</button>
+    </section>
+    <div class="actions">
+      <button id="compare-selected" type="button" disabled>Compare my selected items</button>
+      <button id="build-cheapest" type="button" disabled>Build cheapest grocery list</button>
+    </div>
+    <p>Uses your saved product choices and checks fresh prices. No need to enter your preferences again.</p>
+    <p id="status" role="status">Ready. Enter a prompt below.</p>
+    <p id="timing"></p>
+    <p id="error" role="alert" hidden></p>
+    <details id="progress">
+      <summary>Activity for this prompt</summary>
+      <ol id="activity"></ol>
+    </details>
+    <section id="messages" aria-label="Conversation" aria-live="polite"></section>
+    <section id="live-response" class="message" aria-label="Response in progress" hidden>
+      <strong>Copilot (responding)</strong>
+      <p id="live-text"></p>
+    </section>
+    <section id="requests" aria-label="Approvals and questions"></section>
+    <section id="product-choices" aria-label="Preferred products" hidden>
+      <h2>Preferred products</h2>
+      <p>Choose your usual product at each store. Choices save automatically on this computer; prices are fetched again on the next comparison. This does not order items or change AnyList.</p>
+      <div id="product-results"></div>
+    </section>
+    <section id="grocery-list" class="product-group" aria-label="Cheapest grocery list" hidden>
+      <h2>Cheapest grocery list</h2>
+      <p>Lowest comparable unit price among your selected products, not every product in the store.
+        One package per resolved item. Package sizes may differ. Lower sale prices and verified clipped
+        one-item coupons are included; other offers and their conditions appear separately.
+        Unverified coupons can change the winner; this is not a guarantee of the cheapest checkout basket.
+        Equal unit prices prefer ALDI. Review estimates and discount coverage below.</p>
+      <ul id="grocery-list-items"></ul>
+      <h3>Needs your attention</h3>
+      <ul id="grocery-list-unresolved"></ul>
+      <p>Only resolved items are exported. Existing AnyList items (including completed ones) are skipped,
+        leaving their quantities and notes unchanged. Store and price go in new items' notes.</p>
+      <form id="export-list-form">
+        <label for="anylist-list-name">Existing AnyList list name</label>
+        <input id="anylist-list-name" maxlength="200" required placeholder="Groceries">
+        <button id="export-cheapest" type="submit" disabled>Review and add to AnyList</button>
+      </form>
+      <p id="grocery-list-export-status" role="status"></p>
+    </section>
+    <form id="chat-form">
+      <label for="prompt">Your prompt</label>
+      <textarea id="prompt" rows="3" maxlength="8000" required placeholder="What would you like to do with your groceries?"></textarea>
+      <div class="form-footer"><span>To change stores, use the prompt. Prices are not guaranteed checkout prices.</span><button id="send" type="submit">Send prompt</button></div>
+    </form>
+    <footer>This page is local to your computer. Chats are not shared with your VS Code chat. Copilot may retain session history under its normal settings.</footer>
+  </main>
+</body>
+</html>

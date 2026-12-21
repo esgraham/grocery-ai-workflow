@@ -1,0 +1,71 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kroger-mcp"
+version = "0.4.0"
+description = "FastMCP server for Kroger API integration"
+license = {file = "LICENSE"}
+authors = [
+    {name = "Stephen Thoemmes", email = "thoemmes.stephen@gmail.com"},
+]
+readme = "README.md"
+requires-python = ">=3.10"
+keywords = ["kroger", "mcp", "grocery", "shopping", "retail"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
+    "Topic :: Office/Business",
+]
+
+dependencies = [
+    # 3.4.0 added ToolResult(is_error=...), which the error results need, and
+    # 3.4.3 raises fastmcp's ValidationError for invalid arguments (see errors.py)
+    "fastmcp>=3.4.3,<4",
+    # The tools run in worker threads and send log messages with anyio.from_thread
+    "anyio>=4.5",
+    "kroger-api>=0.4.0",
+    "requests",
+    "pydantic>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "requests-mock",
+    "ruff",
+    "black",
+]
+
+[project.scripts]
+kroger-mcp = "kroger_mcp.cli:main"
+kroger-mcp-cli = "kroger_mcp.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/CupOfOwls/kroger-mcp"
+Repository = "https://github.com/CupOfOwls/kroger-mcp"
+Issues = "https://github.com/CupOfOwls/kroger-mcp/issues"
+Kroger_Documentation = "https://developer.kroger.com/documentation/public/"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kroger_mcp"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/README.md",
+    "/pyproject.toml",
+]

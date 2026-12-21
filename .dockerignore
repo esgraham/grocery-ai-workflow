@@ -1,0 +1,6 @@
+.env
+.aldi
+.grocery
+node_modules
+vendor
+.git

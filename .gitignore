@@ -1,0 +1,10 @@
+.env
+.aldi/
+.grocery/
+.mcp.json
+node_modules/
+vendor/**/node_modules/
+vendor/**/.venv/
+vendor/*/.git/
+vendor/anylist-mcp/anylist-js/.git
+*.log

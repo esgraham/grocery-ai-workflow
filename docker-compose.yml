@@ -1,0 +1,13 @@
+services:
+  comparator:
+    build:
+      context: .
+    environment:
+      KROGER_CLIENT_ID: ${KROGER_CLIENT_ID:-}
+      KROGER_CLIENT_SECRET: ${KROGER_CLIENT_SECRET:-}
+      ALDI_API_URL: ${ALDI_API_URL:-}
+      ALDI_API_KEY: ${ALDI_API_KEY:-}
+      ALDI_STORE_ID: ${ALDI_STORE_ID:-}
+      ALDI_SOURCE: ${ALDI_SOURCE:-}
+    volumes:
+      - ./.aldi:/app/.aldi:ro

@@ -1,0 +1,36 @@
+:root { font-family: system-ui, sans-serif; color: #183b30; background: #f3f6f2; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 940px; margin: auto; padding: 32px 22px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+h1 { font-size: 2.4rem; margin: 0 0 8px; }
+.eyebrow { font-size: .75rem; letter-spacing: .12em; font-weight: 700; }
+.intro { font-size: 1.1rem; }
+aside, footer { font-size: .9rem; line-height: 1.5; color: #42564e; }
+aside { background: #e4eee3; padding: 14px; border-radius: 10px; }
+button { font: inherit; cursor: pointer; border: 1px solid #6a8477; background: white; color: #183b30; padding: 10px 14px; border-radius: 8px; min-height: 44px; }
+button:disabled { opacity: .55; cursor: wait; }
+button:focus-visible, textarea:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #26746a; outline-offset: 3px; }
+.examples { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
+#messages { display: grid; gap: 12px; margin-bottom: 18px; }
+.message { border: 1px solid #d0dcd4; border-radius: 10px; padding: 16px; background: white; overflow-wrap: anywhere; }
+.message.user { background: #e8eee7; }
+.message p { white-space: pre-wrap; line-height: 1.55; margin: 8px 0 0; }
+.message.error, #error { color: #922e23; }
+.request { border: 2px solid #897139; border-radius: 10px; padding: 16px; background: #fffbed; margin-bottom: 16px; }
+.request h2 { font-size: 1.1rem; margin-top: 0; }
+.request pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 280px; overflow: auto; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+label { display: block; margin-bottom: 8px; font-weight: 600; }
+textarea, input { width: 100%; font: inherit; padding: 12px; border: 1px solid #6a8477; border-radius: 8px; background: white; }
+select { width: 100%; min-height: 44px; font: inherit; padding: 10px; border: 1px solid #6a8477; border-radius: 8px; background: white; }
+.product-group { background: white; border: 1px solid #d0dcd4; border-radius: 10px; padding: 16px; margin-bottom: 12px; }
+.product-group p { font-size: .9rem; line-height: 1.5; }
+.product-search { margin-top: 16px; border-top: 1px solid #d0dcd4; padding-top: 16px; }
+.product-search button { margin-top: 8px; }
+textarea { resize: vertical; }
+.form-footer { display: flex; justify-content: space-between; gap: 16px; align-items: center; margin-top: 10px; }
+.form-footer span { font-size: .85rem; max-width: 480px; }
+#send, .allow { background: #185b43; color: white; }
+footer { margin-top: 28px; }
+@media (max-width: 550px) { main { padding: 20px 14px; } h1 { font-size: 1.8rem; } .form-footer { align-items: stretch; flex-direction: column; } }
